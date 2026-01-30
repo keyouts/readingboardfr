@@ -1,7 +1,7 @@
 let board = document.getElementById('board');
 let selectedNote = null;
-let notesData = JSON.parse(localStorage.getItem('moodBoardNotes')) || {};
-let customTags = JSON.parse(localStorage.getItem('moodBoardTags')) || [];
+let notesData = JSON.parse(localStorage.getItem('readingboard_notes')) || {};
+let customTags = JSON.parse(localStorage.getItem('readingboard_tags')) || [];
 
 const tagFilter = document.getElementById('tagFilter');
 const tagDeleteSelect = document.getElementById('tagDeleteSelect');
@@ -10,11 +10,11 @@ const createTagBtn = document.getElementById('createTag');
 const deleteTagBtn = document.getElementById('deleteTag');
 
 function saveNotes() {
-  localStorage.setItem('moodBoardNotes', JSON.stringify(notesData));
+  localStorage.setItem('readingboard_notes', JSON.stringify(notesData));
 }
 
 function saveTags() {
-  localStorage.setItem('moodBoardTags', JSON.stringify(customTags));
+  localStorage.setItem('readingboard_tags', JSON.stringify(customTags));
 }
 
 function updateTagFilterDropdown() {
@@ -219,4 +219,3 @@ window.onload = () => {
   updateAllNoteTagDropdowns();
   applyTagFilter();
 };
-
